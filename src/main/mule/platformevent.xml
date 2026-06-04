@@ -21,5 +21,13 @@ payload]]></ee:set-payload>
 			</ee:message>
 		</ee:transform>
 		<logger level="INFO" doc:name="Logger" doc:id="eec683e1-3999-49ea-9023-484f9d020634" message="#[payload]"/>
+		<ee:transform doc:name="Transform Message" doc:id="6e802900-2d10-4467-9678-2ba7f54eaca6" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
 	</flow>
 </mule>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<salesforce:sfdc-config name="Salesforce_Config" doc:name="Salesforce Config" doc:id="4531e4d7-fac2-472c-b43a-749bd7a16830" >
+		<salesforce:basic-connection username="mohammad.khan@apicentrics.com" password="Apicentrics@1234" securityToken="LxKcYiIanLeqF6PeaKvKFlvn" />
+	</salesforce:sfdc-config>
+	<flow name="platformeventFlow" doc:id="099554ce-5b7b-4550-bcf2-3a1478473a58" >
+		<salesforce:subscribe-channel-listener streamingChannel="/event/weather__e" doc:name="Subscribe channel listener" doc:id="b1874cd0-9ee4-4457-9eba-605cc2998ba3" config-ref="Salesforce_Config"/>
+		<logger level="INFO" doc:name="Logger" doc:id="155e7591-1070-4f6c-9b4e-757a2f24858a" message="#[payload]" />
+		<ee:transform doc:name="Transform Message" doc:id="357546d2-2ad3-420b-9af2-0a6dd974ff65" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="eec683e1-3999-49ea-9023-484f9d020634" message="#[payload]"/>
+	</flow>
+</mule>
